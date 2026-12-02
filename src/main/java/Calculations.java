@@ -1,2 +1,14 @@
-public class Calculations {
+/*public class Calculations {
+
+    public double calculateAverageForSiteOnDay(){
+
+
+    }
+
+    public double calculateAverageForEachSiteInYear(){
+
+
+    }
+
 }
+*/
