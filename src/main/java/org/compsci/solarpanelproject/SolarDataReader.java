@@ -19,11 +19,6 @@ public class SolarDataReader
             String line = scanner.nextLine();
             String[] values = line.split(",");
 
-
-            if(values.length < 5) {
-                continue;
-            }
-
             String[] dateTime = values[1].split("T");
 
             String date = dateTime[0];
