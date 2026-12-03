@@ -1,14 +1,18 @@
-/*public class Calculations {
+package org.compsci.solarpanelproject;
 
-    public double calculateAverageForSiteOnDay(){
+public class Calculations {
+
+    public double calculateAverageForSiteOnDay()
+    {
 
 
     }
 
-    public double calculateAverageForEachSiteInYear(){
+    public double calculateAverageForEachSiteInYear()
+    {
 
 
     }
 
 }
-*/
+
