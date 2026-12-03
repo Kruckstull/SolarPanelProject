@@ -1,0 +1,30 @@
+package org.compsci.solarpanelproject;
+
+import javafx.fxml.FXML;
+import javafx.fxml.Initializable;
+import javafx.scene.control.ChoiceBox;
+import javafx.scene.control.ComboBox;
+
+import java.net.URL;
+import java.util.ResourceBundle;
+
+import static java.awt.Color.green;
+import static javafx.scene.input.KeyCode.F;
+
+public class solarAppController implements Initializable {
+
+    @FXML
+    private ComboBox<Integer> facilityPicker;
+
+    @Override
+    public void initialize(URL location, ResourceBundle resources) {
+
+        // make an enhanced for loop that checks the array list of sid and adds them to items
+        facilityPicker.getItems().addAll(298, 2506, 15523, 16008, 16009, 16010, 16011, 16012, 16013, 16014, 16015, 16016, 16017, 16018, 16019, 16020, 16021, 16022, 16023, 16024, 16025, 22224, 22229, 41460, 54280, 54282, 54284, 54286, 54288, 54290, 54292, 54374, 54376, 54378, 54384, 54386, 54388, 54390, 54392, 54394, 54396, 54399, 54401, 54403, 54405, 54407, 54409, 54411, 54416, 54449, 57115, 57116, 57117, 57118, 57119, 57120, 57122, 57123, 57124, 57126, 60127, 60129, 60131, 82445, 84671, 84673, 87887, 87891, 88062);
+        System.out.println("items: " + facilityPicker.getItems().size());
+        facilityPicker.setVisibleRowCount(8);
+        facilityPicker.getStylesheets().add(getClass().getResource("/hoverColour.css").toExternalForm());
+        facilityPicker.getSelectionModel();
+    }
+
+}
