@@ -1,0 +1,43 @@
+.combo-box-popup .list-view {
+    -fx-background-color: #252a30;
+    -fx-border-color: #3a414a;
+}
+
+.combo-box-popup .list-view .list-cell {
+    -fx-background-color: #252a30;
+    -fx-text-fill: #f3f4f6;
+}
+
+.combo-box-popup .list-view .list-cell:hover {
+    -fx-background-color: #3a414a;
+    -fx-text-fill: white;
+}
+
+.combo-box-popup .list-view .list-cell:filled:selected {
+    -fx-background-color: #f5b83d;
+    -fx-text-fill: #1d2125;
+}
+
+.combo-box-base {
+    -fx-background-color: #1d2125;
+    -fx-background-radius: 6;
+    -fx-border-color: #3a414a;
+    -fx-border-radius: 6;
+}
+
+.combo-box-base:focused {
+    -fx-border-color: #f5b83d;
+}
+
+.combo-box-base > .list-cell {
+    -fx-text-fill: #f3f4f6;
+}
+
+.combo-box-base > .arrow-button {
+    -fx-background-color: transparent;
+    -fx-padding: 0 8 0 8;
+}
+
+.combo-box-base > .arrow-button > .arrow {
+    -fx-background-color: #f5b83d;
+}
