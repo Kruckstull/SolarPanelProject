@@ -3,16 +3,18 @@ package org.compsci.solarpanelproject;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
+import javafx.scene.image.Image;
 import javafx.stage.Stage;
 
 import java.io.IOException;
 
-public class HelloApplication extends Application {
+public class solarApplication extends Application {
     @Override
     public void start(Stage stage) throws IOException {
-        FXMLLoader fxmlLoader = new FXMLLoader(HelloApplication.class.getResource("hello-view.fxml"));
+        FXMLLoader fxmlLoader = new FXMLLoader(solarApplication.class.getResource("hello-view.fxml"));
         Scene scene = new Scene(fxmlLoader.load(), 1024, 576);
-        stage.setTitle("Aarhus Kommune Solarpanel Dashboard");
+        stage.getIcons().add(new Image(solarApplication.class.getResourceAsStream("/app_icon.png")));
+        stage.setTitle("Dashboard");
         stage.setScene(scene);
         stage.show();
     }
