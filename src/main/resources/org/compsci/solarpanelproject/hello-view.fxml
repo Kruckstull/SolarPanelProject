@@ -1,21 +1,72 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import javafx.geometry.*?>
+<?import javafx.scene.chart.*?>
 <?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
 <?import javafx.scene.layout.*?>
-<?import javafx.scene.text.*?>
 
-<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="576.0" prefWidth="824.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.compsci.solarpanelproject.solarAppController">
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="576.0" prefWidth="1024.0" styleClass="root-pane" stylesheets="@../../../nonusablesProperties.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.compsci.solarpanelproject.solarAppController">
    <children>
-      <Text layoutX="14.0" layoutY="39.0" strokeType="OUTSIDE" strokeWidth="0.0" text="AARHUS KOMMUNE">
-         <font>
-            <Font size="26.0" />
-         </font>
-      </Text>
-      <ComboBox fx:id="facilityPicker" layoutX="14.0" layoutY="254.0" prefWidth="150.0" />
-      <Text layoutX="14.0" layoutY="64.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Facility" />
-      <Text layoutX="14.0" layoutY="133.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Today's production" />
-      <Text layoutX="14.0" layoutY="187.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Monthly Production" />
-      <Text layoutX="14.0" layoutY="245.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Selected date production" />
-      <DatePicker layoutX="14.0" layoutY="254.0" prefHeight="26.0" prefWidth="150.0" />
+      <ImageView fitHeight="592.0" fitWidth="1058.0" layoutX="-68.0" layoutY="-30.0" mouseTransparent="true" preserveRatio="true">
+         <image>
+            <Image url="@../../../image.png" />
+         </image>
+      </ImageView>
+      <Label layoutX="24.0" layoutY="18.0" styleClass="title" text="AARHUS KOMMUNE" />
+      <VBox layoutX="24.0" layoutY="50.0" prefHeight="134.0" prefWidth="190.0" spacing="6.0" styleClass="card">
+         <children>
+            <Label styleClass="field-label" text="Facility" />
+            <ComboBox fx:id="facilityPicker" maxWidth="1.7976931348623157E308" />
+            <Label styleClass="field-label" text="Selected date production">
+               <VBox.margin>
+                  <Insets top="8.0" />
+               </VBox.margin>
+            </Label>
+            <DatePicker fx:id="datePicker" maxWidth="1.7976931348623157E308" />
+         </children>
+      </VBox>
+      <VBox layoutX="24.0" layoutY="198.0" prefHeight="68.0" prefWidth="190.0" styleClass="card">
+         <children>
+            <Label styleClass="stat-label" text="Today's Site Production" />
+         </children>
+      </VBox>
+      <VBox layoutX="24.0" layoutY="281.0" prefHeight="68.0" prefWidth="190.0" styleClass="card">
+         <children>
+            <Label styleClass="stat-label" text="Monthly Site Production" />
+         </children>
+      </VBox>
+      <VBox layoutX="24.0" layoutY="452.0" prefHeight="100.0" prefWidth="977.0" styleClass="card">
+         <children>
+            <Label styleClass="stat-label" text="Total Site Production by Month" />
+         </children>
+      </VBox>
+      <VBox layoutX="776.0" layoutY="24.0" prefWidth="224.0" styleClass="card">
+         <children>
+            <BarChart fx:id="hourlyBarChart" alternativeRowFillVisible="false" animated="false" barGap="6.0" categoryGap="4.0" horizontalGridLinesVisible="false" horizontalZeroLineVisible="false" legendVisible="false" prefHeight="103.0" prefWidth="200.0" verticalGridLinesVisible="false" verticalZeroLineVisible="false">
+               <xAxis>
+                  <CategoryAxis side="BOTTOM" />
+               </xAxis>
+               <yAxis>
+                  <NumberAxis autoRanging="false" side="LEFT" />
+               </yAxis>
+            </BarChart>
+         </children>
+      </VBox>
+      <VBox layoutX="776.0" layoutY="214.0" prefHeight="68.0" prefWidth="224.0" styleClass="card">
+         <children>
+            <Label styleClass="stat-label" text="Average Site Hourly Production" />
+         </children>
+      </VBox>
+      <VBox layoutX="776.0" layoutY="292.0" prefHeight="68.0" prefWidth="224.0" styleClass="card">
+         <children>
+            <Label styleClass="stat-label" text="Maximum Site Hourly Production" />
+         </children>
+      </VBox>
+      <VBox layoutX="776.0" layoutY="372.0" prefHeight="68.0" prefWidth="224.0" styleClass="card">
+         <children>
+            <Label styleClass="stat-label" text="Minimum Site Hourly Production" />
+         </children>
+      </VBox>
    </children>
 </AnchorPane>

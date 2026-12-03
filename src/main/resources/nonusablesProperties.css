@@ -1,0 +1,92 @@
+.root-pane {
+    -fx-background-color: #1d2125;
+    -fx-font-family: Arial;
+}
+
+.title {
+    -fx-text-fill: #f3f4f6;
+    -fx-font-size: 26px;
+    -fx-font-weight: bold;
+}
+
+.accent-bar {
+    -fx-background-color: #f5b83d;
+    -fx-background-radius: 2;
+}
+
+.card {
+    -fx-background-color: #252a30;
+    -fx-background-radius: 12;
+    -fx-border-color: #323840;
+    -fx-border-radius: 12;
+    -fx-padding: 14;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.35), 14, 0, 0, 4);
+}
+
+.field-label {
+    -fx-text-fill: #9aa3ad;
+    -fx-font-size: 12px;
+}
+
+.stat-label {
+    -fx-text-fill: #9aa3ad;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-wrap-text: true;
+}
+
+.date-picker {
+    -fx-background-color: #1d2125;
+    -fx-background-radius: 6;
+    -fx-border-color: #3a414a;
+    -fx-border-radius: 6;
+}
+
+.date-picker > .text-field {
+    -fx-background-color: transparent;
+    -fx-text-fill: #f3f4f6;
+    -fx-prompt-text-fill: #6b7480;
+}
+
+.date-picker > .arrow-button {
+    -fx-background-color: transparent;
+}
+
+.date-picker > .arrow-button > .arrow {
+    -fx-background-color: #f5b83d;
+}
+
+.date-picker:focused {
+    -fx-border-color: #f5b83d;
+}
+
+.chart {
+    -fx-padding: 0;
+}
+
+.chart-plot-background {
+    -fx-background-color: transparent;
+}
+
+.axis {
+    -fx-tick-label-fill: #9aa3ad;
+    -fx-tick-label-font-size: 10px;
+}
+
+.axis:left {
+    -fx-border-color: transparent #3a414a transparent transparent;
+}
+
+.axis:bottom {
+    -fx-border-color: #3a414a transparent transparent transparent;
+}
+
+.axis-tick-mark,
+.axis-minor-tick-mark {
+    -fx-stroke: #3a414a;
+}
+
+.default-color0.chart-bar {
+    -fx-bar-fill: #f5b83d;
+    -fx-background-radius: 3 3 0 0;
+}
