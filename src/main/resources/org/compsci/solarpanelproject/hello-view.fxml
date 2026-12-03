@@ -22,17 +22,17 @@
          </children>
       </VBox>
 
-      <VBox layoutX="21.0" layoutY="200.0" prefHeight="122.0" prefWidth="190.0" spacing="6.0" styleClass="card">
+      <VBox layoutX="21.0" layoutY="198.0" prefHeight="122.0" prefWidth="190.0" spacing="6.0" styleClass="card">
          <children>
             <Text fill="#9aa3ad" strokeType="OUTSIDE" strokeWidth="0.0" text="Today's Facility prod." />
             <Label text="kWh" textFill="#6b7480">
                <graphic>
-                  <TextField disable="true" prefHeight="25.0" prefWidth="122.0" />
+                  <TextField fx:id="dailyFacilityProd" disable="true" prefHeight="25.0" prefWidth="122.0" />
                </graphic></Label>
             <Text fill="#9aa3ad" strokeType="OUTSIDE" strokeWidth="0.0" text="Monthly Facility Prod." />
             <Label fx:id="monthProdTime" text="kWh" textFill="#6b7480">
                <graphic>
-                  <TextField disable="true" prefHeight="25.0" prefWidth="122.0" />
+                  <TextField fx:id="monthlyFacilityProd" disable="true" prefHeight="25.0" prefWidth="122.0" />
                </graphic></Label>
          </children>
       </VBox>
@@ -97,7 +97,7 @@
         <content>
           <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0">
                <children>
-                  <BarChart barGap="50.0" categoryGap="50.0" horizontalGridLinesVisible="false" layoutY="-1.0" prefHeight="180.0" prefWidth="729.0">
+                  <BarChart fx:id="totalFacilityProd" barGap="50.0" categoryGap="50.0" horizontalGridLinesVisible="false" layoutY="-1.0" prefHeight="180.0" prefWidth="729.0">
                     <xAxis>
                       <CategoryAxis side="BOTTOM" />
                     </xAxis>
