@@ -14,7 +14,7 @@
 }
 
 .combo-box-popup .list-view .list-cell:filled:selected {
-    -fx-background-color: #f5b83d;
+    -fx-background-color: #1E90FF;
     -fx-text-fill: #1d2125;
 }
 
@@ -26,7 +26,7 @@
 }
 
 .combo-box-base:focused {
-    -fx-border-color: #f5b83d;
+    -fx-border-color: #1E90FF;
 }
 
 .combo-box-base > .list-cell {
@@ -39,5 +39,86 @@
 }
 
 .combo-box-base > .arrow-button > .arrow {
-    -fx-background-color: #f5b83d;
+    -fx-background-color: #3a414a;
+}
+
+.date-picker {
+    -fx-background-color: #1d2125;
+    -fx-background-radius: 6;
+    -fx-border-color: #3a414a;
+    -fx-border-radius: 6;
+}
+
+.date-picker > .text-field {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-text-fill: #f3f4f6;
+    -fx-prompt-text-fill: #9aa3ad;
+}
+
+.date-picker > .arrow-button {
+    -fx-background-color: transparent;
+    -fx-padding: 0 8 0 8;
+}
+
+.date-picker > .arrow-button > .arrow {
+    -fx-background-color: #3a414a;
+    -fx-background-insets: 0 0 -1 0, 0;
+    -fx-padding: 0.166667em 0.333333em 0.166667em 0.333333em;
+    -fx-shape: "M 0 0 h 7 l -3.5 4 z";
+}
+
+.date-picker:focused {
+    -fx-border-color: #1E90FF;
+}
+
+.titled-pane > .title {
+    -fx-background-color: #323840, #252a30;
+    -fx-background-insets: 0, 1;
+    -fx-background-radius: 12, 11;
+    -fx-padding: 14;
+}
+
+.titled-pane:expanded > .title {
+    -fx-background-radius: 12 12 0 0, 11 11 0 0;
+}
+
+.titled-pane > .title > .text {
+    -fx-fill: #9aa3ad;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+}
+
+.titled-pane > .title > .arrow-button > .arrow {
+    -fx-background-color: #3a414a;
+}
+
+.titled-pane > .content {
+    -fx-background-color: #1d2125;
+    -fx-background-radius: 0 0 12 12;
+    -fx-border-color: #3a414a;
+    -fx-border-width: 0 1 1 1;
+    -fx-border-radius: 0 0 12 12;
+}
+
+.monthly-pane:collapsed {
+    -fx-min-width: 190;
+    -fx-pref-width: 190;
+}
+
+.text-field {
+    -fx-background-color: #1d2125;
+    -fx-background-radius: 6;
+    -fx-border-color: #3a414a;
+    -fx-border-radius: 6;
+    -fx-text-fill: #f3f4f6;
+    -fx-prompt-text-fill: #6b7480;
+}
+
+.text-field:focused {
+    -fx-border-color: #1E90FF;
+}
+
+.text-field:disabled {
+    -fx-opacity: 1;
 }
