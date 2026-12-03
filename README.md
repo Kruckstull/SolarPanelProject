@@ -1,4 +1,7 @@
-declarations in the ui
+declarations in the ui 
+NOTE: read in code format
+
+
 facilityPicker - drop down menu that chooses the desired facility
 datePicker - menu that chooses the desired date for chosen facility
 null - shows TODAYS site production
