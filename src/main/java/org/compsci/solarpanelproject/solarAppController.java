@@ -17,12 +17,8 @@ import java.util.ResourceBundle;
 
 public class solarAppController implements Initializable {
 
-    final CategoryAxis xAxis = new CategoryAxis();
-    final NumberAxis yAxis = new NumberAxis();
 
     private ArrayList<SolarData> solarDataList = new ArrayList<>();
-
-    Calculations calc = new Calculations();
 
     @FXML
     private ComboBox<Integer> facilityPicker;
@@ -35,6 +31,9 @@ public class solarAppController implements Initializable {
 
     @FXML
     private TextField dailyFacilityProd;
+
+    @FXML
+    private TextField averageHourlyProduction;
 
     @FXML
     protected void onFacilitySelected() {
@@ -68,9 +67,17 @@ public class solarAppController implements Initializable {
                 selectedMonth
         );
 
+        // Beregn gennemsnitlige time produktion
+        double avgHourlyProduction = Calculations.calculateAverageHourlyProduction(
+                solarDataList,
+                selectedID,
+                selectedDay
+                );
+
         // Vis resultaterne i TextFields
         dailyFacilityProd.setText(String.valueOf(dailyTotal));
         monthlyFacilityProd.setText(String.valueOf(monthlyTotal));
+        averageHourlyProduction.setText(String.valueOf(avgHourlyProduction));
     }
 
     @FXML

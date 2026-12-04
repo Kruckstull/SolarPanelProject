@@ -8,13 +8,36 @@ public class Calculations {
 
     public double calculateAverageForSiteOnDay()
     {
-        //
         return 0;
     }
 
     public double calculateAverageForEachSiteInYear()
     {
         return 0;
+    }
+
+    public static double calculateAverageHourlyProduction(
+            ArrayList<SolarData> solarDataList,
+            int selectedSiteID,
+            String selectedDate) {
+
+        double total = 0;
+        int numberOfHours = 0;
+
+        for (SolarData solarData : solarDataList) {
+
+            if (solarData.getSiteID() == selectedSiteID
+                    && solarData.getDate().equals(selectedDate)) {
+
+                total += solarData.getSiteProduction();
+                numberOfHours++;
+            }
+        }
+
+        if(numberOfHours == 0)
+            return 0;
+
+        return (total/numberOfHours)/1000;
     }
 
     public static double calculateDailyTotal(

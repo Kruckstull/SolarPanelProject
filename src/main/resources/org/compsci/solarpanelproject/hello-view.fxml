@@ -67,7 +67,7 @@
               <content>
                 <AnchorPane maxHeight="50.0" maxWidth="200.0" minHeight="50.0" minWidth="200.0" prefHeight="50.0" prefWidth="200.0">
                      <children>
-                        <TextField fx:id="facilityAvgProd" disable="true" layoutX="26.0" layoutY="14.0" prefHeight="25.0" prefWidth="80.0" />
+                        <TextField fx:id="averageHourlyProduction" disable="true" layoutX="26.0" layoutY="14.0" prefHeight="25.0" prefWidth="80.0" />
                         <Text fill="#6b7480" layoutX="110.0" layoutY="31.0" strokeType="OUTSIDE" strokeWidth="0.0" text="kWh" />
                      </children>
                   </AnchorPane>
