@@ -39,4 +39,4 @@ build/
 .DS_Store
 
 ### CSV File ###
-src/File/solcelledata.csv
+solcelledata.csv
