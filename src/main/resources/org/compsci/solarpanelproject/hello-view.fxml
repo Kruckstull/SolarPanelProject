@@ -1,17 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.scene.chart.*?>
-<?import javafx.scene.control.*?>
-<?import javafx.scene.image.*?>
-<?import javafx.scene.layout.*?>
-<?import javafx.scene.text.*?>
-
-<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="576.0" prefWidth="1024.0" styleClass="root-pane" stylesheets="@../../../nonusablesProperties.css, @../../../usablesProperties.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.compsci.solarpanelproject.solarAppController">
 <?import javafx.scene.chart.BarChart?>
 <?import javafx.scene.chart.CategoryAxis?>
 <?import javafx.scene.chart.NumberAxis?>
 <?import javafx.scene.control.ComboBox?>
-<?import javafx.scene.control.DatePicker?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.control.TitledPane?>
@@ -32,12 +24,9 @@
       <VBox layoutX="21.0" layoutY="50.0" prefHeight="140.0" prefWidth="190.0" spacing="6.0" styleClass="card">
          <children>
             <Text fill="#9aa3ad" strokeType="OUTSIDE" strokeWidth="0.0" text="Facility" />
-            <ComboBox fx:id="facilityPicker" maxWidth="1.7976931348623157E308" />
-            <Text fill="#9aa3ad" strokeType="OUTSIDE" strokeWidth="0.0" text="Selected Date Prod." />
-            <ComboBox fx:id="datePicker" maxWidth="1.7976931348623157E308" />
             <ComboBox fx:id="facilityPicker" maxWidth="1.7976931348623157E308" onAction="#onFacilitySelected" />
             <Text fill="#9aa3ad" strokeType="OUTSIDE" strokeWidth="0.0" text="Selected Date Prod." />
-            <DatePicker fx:id="datePicker" maxWidth="1.7976931348623157E308" onAction="#onDateSelected" />
+            <ComboBox fx:id="datePicker" maxWidth="1.7976931348623157E308" onAction="#onDateSelected" />
          </children>
       </VBox>
 
@@ -78,7 +67,7 @@
               <content>
                 <AnchorPane maxHeight="50.0" maxWidth="200.0" minHeight="50.0" minWidth="200.0" prefHeight="50.0" prefWidth="200.0">
                      <children>
-                        <TextField fx:id="facilityAvgProd" disable="true" layoutX="26.0" layoutY="14.0" prefHeight="25.0" prefWidth="80.0" />
+                        <TextField fx:id="averageHourlyProduction" disable="true" layoutX="26.0" layoutY="14.0" prefHeight="25.0" prefWidth="80.0" />
                         <Text fill="#6b7480" layoutX="110.0" layoutY="31.0" strokeType="OUTSIDE" strokeWidth="0.0" text="kWh" />
                      </children>
                   </AnchorPane>
