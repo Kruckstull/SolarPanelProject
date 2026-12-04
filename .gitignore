@@ -33,11 +33,10 @@ build/
 !**/src/test/**/build/
 
 ### VS Code ###
-.vscode/
+.vscode/qaz
 
 ### Mac OS ###
 .DS_Store
 
 ### CSV File ###
-solcelledata.csv
-*src/File
+src/File/solcelledata.csv
