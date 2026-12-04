@@ -1,16 +1,119 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.geometry.Insets?>
-<?import javafx.scene.control.Label?>
-<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.chart.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
 
-<?import javafx.scene.control.Button?>
-<VBox alignment="CENTER" spacing="20.0" xmlns:fx="http://javafx.com/fxml"
-      fx:controller="org.compsci.solarpanelproject.HelloController">
-    <padding>
-        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0"/>
-    </padding>
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="576.0" prefWidth="1024.0" styleClass="root-pane" stylesheets="@../../../nonusablesProperties.css, @../../../usablesProperties.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.compsci.solarpanelproject.solarAppController">
+   <children>
+      <ImageView fitHeight="592.0" fitWidth="1058.0" layoutX="-64.0" layoutY="-94.0" mouseTransparent="true" preserveRatio="true">
+         <image>
+            <Image url="@../../../image.png" />
+         </image>
+      </ImageView>
+      <VBox layoutX="21.0" layoutY="50.0" prefHeight="140.0" prefWidth="190.0" spacing="6.0" styleClass="card">
+         <children>
+            <Text fill="#9aa3ad" strokeType="OUTSIDE" strokeWidth="0.0" text="Facility" />
+            <ComboBox fx:id="facilityPicker" maxWidth="1.7976931348623157E308" />
+            <Text fill="#9aa3ad" strokeType="OUTSIDE" strokeWidth="0.0" text="Selected Date Prod." />
+            <DatePicker fx:id="datePicker" maxWidth="1.7976931348623157E308" />
+         </children>
+      </VBox>
 
-    <Label fx:id="welcomeText"/>
-    <Button text="Hello!" onAction="#onHelloButtonClick"/>
-</VBox>
+      <VBox layoutX="21.0" layoutY="198.0" prefHeight="122.0" prefWidth="190.0" spacing="6.0" styleClass="card">
+         <children>
+            <Text fill="#9aa3ad" strokeType="OUTSIDE" strokeWidth="0.0" text="Today's Facility prod." />
+            <Label text="kWh" textFill="#6b7480">
+               <graphic>
+                  <TextField fx:id="dailyFacilityProd" disable="true" prefHeight="25.0" prefWidth="122.0" />
+               </graphic></Label>
+            <Text fill="#9aa3ad" strokeType="OUTSIDE" strokeWidth="0.0" text="Monthly Facility Prod." />
+            <Label fx:id="monthProdTime" text="kWh" textFill="#6b7480">
+               <graphic>
+                  <TextField fx:id="monthlyFacilityProd" disable="true" prefHeight="25.0" prefWidth="122.0" />
+               </graphic></Label>
+         </children>
+      </VBox>
+
+      <VBox layoutX="769.0" layoutY="50.0" spacing="0.49">
+         <children>
+            <TitledPane text="Hourly Facility Prod. Chart">
+              <content>
+                <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0">
+                     <children>
+                        <BarChart fx:id="hourlyBarChart" horizontalGridLinesVisible="false" layoutX="11.0" layoutY="6.0" prefHeight="169.0" prefWidth="160.0">
+                          <xAxis>
+                            <CategoryAxis side="BOTTOM" />
+                          </xAxis>
+                          <yAxis>
+                            <NumberAxis side="LEFT" tickLabelGap="5.0" upperBound="250.0" />
+                          </yAxis>
+                        </BarChart>
+                     </children>
+                  </AnchorPane>
+              </content>
+            </TitledPane>
+            <TitledPane animated="true" prefWidth="215.0" text="Average Facility Hourly Prod.">
+              <content>
+                <AnchorPane maxHeight="50.0" maxWidth="200.0" minHeight="50.0" minWidth="200.0" prefHeight="50.0" prefWidth="200.0">
+                     <children>
+                        <TextField fx:id="facilityAvgProd" disable="true" layoutX="26.0" layoutY="14.0" prefHeight="25.0" prefWidth="80.0" />
+                        <Text fill="#6b7480" layoutX="110.0" layoutY="31.0" strokeType="OUTSIDE" strokeWidth="0.0" text="kWh" />
+                     </children>
+                  </AnchorPane>
+              </content>
+               <font>
+                  <Font size="11.9" />
+               </font>
+            </TitledPane>
+            <TitledPane animated="true" minWidth="215.0" prefWidth="215.0" text="Maximum Facility Hourly Prod.">
+              <content>
+                 <AnchorPane maxHeight="50.0" maxWidth="200.0" minHeight="50.0" minWidth="200.0" prefHeight="50.0" prefWidth="200.0">
+                    <children>
+                       <TextField fx:id="facilityMaxProd" disable="true" layoutX="25.0" layoutY="14.0" prefHeight="25.0" prefWidth="80.0" />
+                        <Label fx:id="maxProdTime" layoutX="152.0" layoutY="19.0" text="**/**/**" />
+                        <Text fill="#6b7480" layoutX="110.0" layoutY="31.0" strokeType="OUTSIDE" strokeWidth="0.0" text="kWh" />
+                    </children>
+                 </AnchorPane>
+              </content>
+            </TitledPane>
+            <TitledPane prefWidth="215.0" text="Minimum Facility Hourly Prod.">
+              <content>
+                <AnchorPane maxHeight="50.0" maxWidth="200.0" minHeight="50.0" minWidth="103.0" prefHeight="50.0" prefWidth="103.0">
+                     <children>
+                        <TextField fx:id="facilityMinProd" disable="true" layoutX="25.0" layoutY="14.0" prefHeight="25.0" prefWidth="80.0" />
+                        <Label fx:id="minProdTime" layoutX="152.0" layoutY="19.0" text="**/**/**" textFill="#6b7480" />
+                        <Text fill="#6b7480" layoutX="110.0" layoutY="31.0" strokeType="OUTSIDE" strokeWidth="0.0" text="kWh" />
+                     </children>
+                  </AnchorPane>
+              </content>
+            </TitledPane>
+         </children>
+      </VBox>
+
+      <TitledPane layoutX="21.0" layoutY="332.0" prefHeight="224.0" prefWidth="738.0" styleClass="monthly-pane" text="Total Facility Prod. by Month">
+        <content>
+          <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0">
+               <children>
+                  <BarChart fx:id="totalFacilityProd" barGap="50.0" categoryGap="50.0" horizontalGridLinesVisible="false" layoutY="-1.0" prefHeight="180.0" prefWidth="729.0">
+                    <xAxis>
+                      <CategoryAxis side="BOTTOM" />
+                    </xAxis>
+                    <yAxis>
+                      <NumberAxis fx:id="totalProdMonthly" side="LEFT" tickLabelGap="5.0" upperBound="1000.0" />
+                    </yAxis>
+                  </BarChart>
+               </children>
+            </AnchorPane>
+        </content>
+      </TitledPane>
+
+      <Text fill="#9aa3ad" layoutX="22.0" layoutY="39.0" strokeType="OUTSIDE" strokeWidth="0.0" text="AARHUS MUNICIPALITY SOLAR-DASHBOARD">
+         <font>
+            <Font size="30.0" />
+         </font>
+      </Text>
+   </children>
+</AnchorPane>
