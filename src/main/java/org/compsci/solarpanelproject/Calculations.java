@@ -17,50 +17,28 @@ public class Calculations {
         return 0;
     }
 
-    /**
-     * Sums energy production per facility and month from a list of entries,
-     * then sorts the result by month and site ID.
-     *
-     * @param entries list of parsed {@link SolarData} items
-     * @return sorted list of {@link MonthlyEnergyTotal} items
-     */
-    public ArrayList<MonthlyEnergyTotal> calculateBySiteSortedByMonth(ArrayList<SolarData> entries) {
-        ArrayList<MonthlyEnergyTotal> totals = new ArrayList<>();
+    public static MonthlyEnergyTotal calculateMonthlyEnergyTotal(
+            ArrayList<SolarData> solarDataList,
+            int selectedSiteID,
+            String selectedMonth) {
 
-        // Return an empty list if there are no entries to process
-        if (entries == null || entries.isEmpty()) {
-            return totals;
-        }
+        double totalProduction = 0;
 
-        // Go through each entry and add kWh to matching (month, siteId) or create a new total
-        for (int i = 0; i < entries.size(); i++) {
-            SolarData entry = entries.get(i);
-            String month = entry.getDate();
-            int siteId = entry.getSiteID();
-            double energyKwh = entry.getSiteProduction();
+        for (SolarData solarData : solarDataList) {
 
-            boolean found = false;
+            String dataMonth = solarData.getDate().substring(0, 7);
 
-            for (int j = 0; j < totals.size(); j++) {
-                MonthlyEnergyTotal item = totals.get(j);
-                if (item.getMonth().equals(month) && item.getSiteId() == siteId) {
-                    item.addEnergy(energyKwh);
-                    found = true;
-                    break;
-                }
-            }
+            if (solarData.getSiteID() == selectedSiteID
+                    && dataMonth.equals(selectedMonth)) {
 
-            if (!found) {
-                totals.add(new MonthlyEnergyTotal(month, siteId, energyKwh));
+                totalProduction += solarData.getSiteProduction();
             }
         }
 
-        // Sort first by month, then by site ID
-        totals.sort(Comparator
-                .comparing(MonthlyEnergyTotal::getMonth)
-                .thenComparing(MonthlyEnergyTotal::getSiteId));
-
-        return totals;
+        return new MonthlyEnergyTotal(
+                selectedMonth, selectedSiteID, totalProduction);
     }
+
+
 }
 

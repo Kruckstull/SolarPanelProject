@@ -6,6 +6,8 @@ import javafx.scene.chart.BarChart;
 import javafx.scene.chart.CategoryAxis;
 import javafx.scene.chart.NumberAxis;
 import javafx.scene.control.ComboBox;
+import javafx.scene.control.Label;
+import javafx.scene.control.TextField;
 
 import java.io.FileNotFoundException;
 import java.net.URL;
@@ -25,7 +27,10 @@ public class solarAppController implements Initializable {
     private ComboBox<Integer> facilityPicker;
 
     @FXML
-    private ArrayList<MonthlyEnergyTotal> monthlyFacilityProd;
+    private ComboBox<String> monthPicker;
+
+    @FXML
+    private TextField monthlyFacilityProd;
 
     public solarAppController() throws FileNotFoundException {
     }
@@ -36,6 +41,7 @@ public class solarAppController implements Initializable {
         ArrayList<SolarData> selectedFacilityData = new ArrayList<>();
 
         int selectedID = facilityPicker.getValue();
+        String selectedMonth = monthPicker.getValue();
         for (SolarData solarData: solarDataList)
         {
             int id = solarData.getSiteID();
@@ -44,6 +50,22 @@ public class solarAppController implements Initializable {
             {
                 selectedFacilityData.add(solarData);
             }
+
+            MonthlyEnergyTotal result =
+                    Calculations.calculateMonthlyEnergyTotal(
+                            solarDataList,
+                            selectedID,
+                            selectedMonth
+
+                    );
+
+            System.out.println("Site: " + result.getSiteId());
+            System.out.println("Month: " + result.getMonth());
+            System.out.println("Total Production: " + result.getTotalKwh());
+
+            String totalKwh = result.toString();
+
+            monthlyFacilityProd.setText(totalKwh);
 
 //            if(!facilityPicker.getItems().contains(id))
 //            {
@@ -54,8 +76,8 @@ public class solarAppController implements Initializable {
     }
 
     @FXML
-    protected void onDateSelected()
-    {
+    protected void onDateSelected() throws FileNotFoundException {
+        onFacilitySelected();
 
     }
 

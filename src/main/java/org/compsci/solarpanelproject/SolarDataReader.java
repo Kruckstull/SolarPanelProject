@@ -20,7 +20,7 @@ public class SolarDataReader
      */
     public static ArrayList<SolarData> readData()  throws FileNotFoundException {
 
-        File file = new File("src/file/solcelledata.csv");
+        File file = new File("src/File/solcelledata.csv");
         Scanner scanner = new Scanner(file);
         // Skips the CSV header
         scanner.nextLine();
