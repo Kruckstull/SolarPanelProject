@@ -35,20 +35,25 @@ public class solarAppController implements Initializable {
     @FXML
     private BarChart<String, Number> hourlyBarChart;
 
+    @FXML
+    private BarChart<String, Number> totalFacilityProd;
 
-    // Called when a facility is selected
+
+    // called when a facility is selected
     @FXML
     protected void onFacilitySelected() {
         updateTextFields();
         updateHourlyChart();
+        updateMonthlyChart();
     }
 
 
-    // Called when a date is selected
+    // called when a date is selected
     @FXML
     protected void onDateSelected() {
         updateTextFields();
         updateHourlyChart();
+        updateMonthlyChart();
     }
 
 
@@ -173,7 +178,7 @@ public class solarAppController implements Initializable {
 
                 String hour = row.getTime().substring(0, 5);
 
-                // Convert Wh to kWh
+                // Wh to kWh
                 double kWh = row.getSiteProduction() / 1000;
 
                 series.getData().add(
@@ -182,10 +187,45 @@ public class solarAppController implements Initializable {
             }
         }
 
-        // Remove previous bars
+        // remove previous bars
         hourlyBarChart.getData().clear();
 
-        // Display new bars
+        // display new bars
         hourlyBarChart.getData().add(series);
     }
+
+    private void updateMonthlyChart() {
+        Integer currentFacility = facilityPicker.getValue();
+        String currentDate = datePicker.getValue();
+
+        // dont change the chart if one or both arent selected
+        if (currentFacility == null || currentDate == null) {
+            return;
+        }
+
+        int facilityID = currentFacility;
+        String selectedYear = currentDate.substring(0, 4);      // 2016-08-15 -> 2016
+
+        // one total per month: index 0 = january -> index 11 = december
+        double[] monthTotals = new double[12];
+
+        for (SolarData row : solarDataList) {
+                int month = Integer.parseInt(row.getDate().substring(5, 7));   // 08 -> 8
+                monthTotals[month - 1] += row.getSiteProduction() / 1000;      // Wh -> kWh
+        }
+
+        String[] monthNames = {"Jan.", "Feb.", "Mar.", "Apr.", "May.", "Jun.",
+                "Jul.", "Aug.", "Sep.", "Oct.", "Nov.", "Dec."};
+
+        XYChart.Series<String, Number> series = new XYChart.Series<>();
+        for (int i = 0; i < 12; i++) {
+            series.getData().add(new XYChart.Data<>(monthNames[i], monthTotals[i]));
+        }
+        // remove previous bars
+        totalFacilityProd.getData().clear();
+
+        // display new bars
+        totalFacilityProd.getData().add(series);
+    }
+
 }

@@ -32,20 +32,7 @@ public class SolarDataReader
 
             // Extract the values from the current row by splitting the line at each comma
             String line = scanner.nextLine();
-            String[] values = line.split(",");
-
-            // Separate date and time from the timestamp
-            String[] dateTime = values[1].split("T");
-
-            // Extract site ID and the production value in Wh
-            String date = dateTime[0];
-            String time = dateTime[1];
-
-            // Create a SolarData object and add it to the ArrayList
-            int siteID = Integer.parseInt(values[2]);
-            double siteProduction = Double.parseDouble(values[4]);
-
-            SolarData solarData = new SolarData(date, time, siteID, siteProduction);
+            SolarData solarData = getSolarData(line);
             solarDataList.add(solarData);
 
         }
@@ -55,6 +42,24 @@ public class SolarDataReader
         scanner.close();
 
         return solarDataList;
+    }
+
+    private static SolarData getSolarData(String line) {
+        String[] values = line.split(",");
+
+        // Separate date and time from the timestamp
+        String[] dateTime = values[1].split("T");
+
+        // Extract site ID and the production value in Wh
+        String date = dateTime[0];
+        String time = dateTime[1];
+
+        // Create a SolarData object and add it to the ArrayList
+        int siteID = Integer.parseInt(values[2]);
+        double siteProduction = Double.parseDouble(values[4]);
+
+        SolarData solarData = new SolarData(date, time, siteID, siteProduction);
+        return solarData;
     }
 
 
