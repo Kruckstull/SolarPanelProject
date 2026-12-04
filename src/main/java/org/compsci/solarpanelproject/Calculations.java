@@ -4,6 +4,7 @@ public class Calculations {
 
     public double calculateAverageForSiteOnDay()
     {
+        //
 
 
     }
