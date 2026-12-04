@@ -1,0 +1,71 @@
+.root-pane {
+    -fx-background-color: #1d2125;
+    -fx-font-family: Arial;
+}
+
+.title {
+    -fx-text-fill: #f3f4f6;
+    -fx-font-size: 26px;
+    -fx-font-weight: bold;
+}
+
+.accent-bar {
+    -fx-background-color: #1E90FF;
+    -fx-background-radius: 2;
+}
+
+.card {
+    -fx-background-color: #252a30;
+    -fx-background-radius: 12;
+    -fx-border-color: #323840;
+    -fx-border-radius: 12;
+    -fx-padding: 14;
+}
+
+.field-label {
+    -fx-text-fill: #9aa3ad;
+    -fx-font-size: 12px;
+}
+
+.stat-label {
+    -fx-text-fill: #9aa3ad;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-wrap-text: true;
+}
+
+.chart {
+    -fx-padding: 0;
+}
+
+.chart-plot-background {
+    -fx-background-color: transparent;
+}
+
+.axis {
+    -fx-tick-label-fill: #9aa3ad;
+    -fx-tick-label-font-size: 10px;
+}
+
+.axis:left {
+    -fx-border-color: transparent #3a414a transparent transparent;
+}
+
+.axis:bottom {
+    -fx-border-color: #3a414a transparent transparent transparent;
+}
+
+.axis-tick-mark,
+.axis-minor-tick-mark {
+    -fx-stroke: #3a414a;
+}
+
+.default-color0.chart-bar {
+    -fx-bar-fill: #1E90FF;
+    -fx-background-radius: 3 3 0 0;
+}
+
+.label {
+    -fx-text-fill: #9aa3ad;
+}
+
