@@ -25,13 +25,13 @@ hourlyBarChart - bar chart that shows the daily production of given facility by 
 facilityAvgProd - shows AVERAGE hourly production of given facility 
 
 
-facilityMaxProd - shows MAXIMUM hourly production of given facility
+// removed --- facilityMaxProd - shows MAXIMUM hourly production of given facility
 
 
-maxProdTime - shows timestamp of the maximum production event
+// removed --- maxProdTime - shows timestamp of the maximum production event
 
 
-facilityMinProd - shows MINIMUM hourly production of given facility 
+// removed --- facilityMinProd - shows MINIMUM hourly production of given facility 
 
 
-minProdTime - shows timestamp of the minimum production event
+// removed --- minProdTime - shows timestamp of the minimum production event
