@@ -18,7 +18,7 @@
             <Text fill="#9aa3ad" strokeType="OUTSIDE" strokeWidth="0.0" text="Facility" />
             <ComboBox fx:id="facilityPicker" maxWidth="1.7976931348623157E308" />
             <Text fill="#9aa3ad" strokeType="OUTSIDE" strokeWidth="0.0" text="Selected Date Prod." />
-            <DatePicker fx:id="datePicker" maxWidth="1.7976931348623157E308" />
+            <ComboBox fx:id="datePicker" maxWidth="1.7976931348623157E308" />
          </children>
       </VBox>
 
