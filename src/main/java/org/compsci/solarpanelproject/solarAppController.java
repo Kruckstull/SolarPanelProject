@@ -2,7 +2,12 @@ package org.compsci.solarpanelproject;
 
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
+import javafx.scene.chart.BarChart;
+import javafx.scene.chart.CategoryAxis;
+import javafx.scene.chart.NumberAxis;
 import javafx.scene.control.ComboBox;
+import javafx.scene.control.Label;
+import javafx.scene.control.TextField;
 
 import java.io.FileNotFoundException;
 import java.net.URL;
@@ -12,11 +17,72 @@ import java.util.ResourceBundle;
 
 public class solarAppController implements Initializable {
 
+    final CategoryAxis xAxis = new CategoryAxis();
+    final NumberAxis yAxis = new NumberAxis();
+
+    private ArrayList<SolarData> solarDataList = new ArrayList<>();
+
+    Calculations calc = new Calculations();
+
     @FXML
     private ComboBox<Integer> facilityPicker;
 
     @FXML
     private ComboBox<String> datePicker;
+    private ComboBox<String> monthPicker;
+
+    @FXML
+    private TextField monthlyFacilityProd;
+
+    public solarAppController() throws FileNotFoundException {
+    }
+
+    @FXML
+    protected void onFacilitySelected() throws FileNotFoundException {
+
+        ArrayList<SolarData> selectedFacilityData = new ArrayList<>();
+
+        int selectedID = facilityPicker.getValue();
+        String selectedMonth = monthPicker.getValue();
+        for (SolarData solarData: solarDataList)
+        {
+            int id = solarData.getSiteID();
+
+            if(solarData.getSiteID() == selectedID)
+            {
+                selectedFacilityData.add(solarData);
+            }
+
+            MonthlyEnergyTotal result =
+                    Calculations.calculateMonthlyEnergyTotal(
+                            solarDataList,
+                            selectedID,
+                            selectedMonth
+
+                    );
+
+            System.out.println("Site: " + result.getSiteId());
+            System.out.println("Month: " + result.getMonth());
+            System.out.println("Total Production: " + result.getTotalKwh());
+
+            String totalKwh = result.toString();
+
+            monthlyFacilityProd.setText(totalKwh);
+
+//            if(!facilityPicker.getItems().contains(id))
+//            {
+//                facilityPicker.getItems().add(id);
+//            }
+        }
+
+    }
+
+    @FXML
+    protected void onDateSelected() throws FileNotFoundException {
+        onFacilitySelected();
+
+    }
+
 
     @Override
     public void initialize(URL location, ResourceBundle resources) {
@@ -60,6 +126,18 @@ public class solarAppController implements Initializable {
             datePicker.getStylesheets().add(getClass().getResource("/usablesProperties.css").toExternalForm());
             datePicker.getSelectionModel();
         }
+        try {
+            solarDataList = SolarDataReader.readData();
+        } catch (FileNotFoundException e) {
+            throw new RuntimeException(e);
+        }
+
+        // make an enhanced for loop that checks the array list of sid and adds them to items
+        facilityPicker.getItems().addAll(298, 2506, 15523, 16008, 16009, 16010, 16011, 16012, 16013, 16014, 16015, 16016, 16017, 16018, 16019, 16020, 16021, 16022, 16023, 16024, 16025, 22224, 22229, 41460, 54280, 54282, 54284, 54286, 54288, 54290, 54292, 54374, 54376, 54378, 54384, 54386, 54388, 54390, 54392, 54394, 54396, 54399, 54401, 54403, 54405, 54407, 54409, 54411, 54416, 54449, 57115, 57116, 57117, 57118, 57119, 57120, 57122, 57123, 57124, 57126, 60127, 60129, 60131, 82445, 84671, 84673, 87887, 87891, 88062);
+        System.out.println("items: " + facilityPicker.getItems().size());
+        facilityPicker.setVisibleRowCount(8);
+        facilityPicker.getStylesheets().add(getClass().getResource("/usablesProperties.css").toExternalForm());
+        facilityPicker.getSelectionModel();
     }
 
 
