@@ -1,7 +1,7 @@
 declarations in the ui 
 
 
-NOTE: these are only the container declarations, they DO NOT fetch data from ANYWHERE as of yet
+NOTE: these are only the container declarations
 
 
 facilityPicker - drop down menu that chooses the desired facility
