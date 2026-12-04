@@ -1,12 +1,21 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.scene.chart.*?>
-<?import javafx.scene.control.*?>
-<?import javafx.scene.image.*?>
-<?import javafx.scene.layout.*?>
-<?import javafx.scene.text.*?>
+<?import javafx.scene.chart.BarChart?>
+<?import javafx.scene.chart.CategoryAxis?>
+<?import javafx.scene.chart.NumberAxis?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.TitledPane?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+<?import javafx.scene.text.Text?>
 
-<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="576.0" prefWidth="1024.0" styleClass="root-pane" stylesheets="@../../../nonusablesProperties.css, @../../../usablesProperties.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.compsci.solarpanelproject.solarAppController">
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="576.0" prefWidth="1024.0" styleClass="root-pane" stylesheets="@../../../nonusablesProperties.css, @../../../usablesProperties.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.compsci.solarpanelproject.solarAppController">
    <children>
       <ImageView fitHeight="592.0" fitWidth="1058.0" layoutX="-64.0" layoutY="-94.0" mouseTransparent="true" preserveRatio="true">
          <image>
@@ -16,9 +25,9 @@
       <VBox layoutX="21.0" layoutY="50.0" prefHeight="140.0" prefWidth="190.0" spacing="6.0" styleClass="card">
          <children>
             <Text fill="#9aa3ad" strokeType="OUTSIDE" strokeWidth="0.0" text="Facility" />
-            <ComboBox fx:id="facilityPicker" maxWidth="1.7976931348623157E308" />
+            <ComboBox fx:id="facilityPicker" maxWidth="1.7976931348623157E308" onAction="#onFacilitySelected" />
             <Text fill="#9aa3ad" strokeType="OUTSIDE" strokeWidth="0.0" text="Selected Date Prod." />
-            <DatePicker fx:id="datePicker" maxWidth="1.7976931348623157E308" />
+            <DatePicker fx:id="datePicker" maxWidth="1.7976931348623157E308" onAction="#onDateSelected" />
          </children>
       </VBox>
 
