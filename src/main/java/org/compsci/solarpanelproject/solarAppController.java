@@ -29,56 +29,52 @@ public class solarAppController implements Initializable {
 
     @FXML
     private ComboBox<String> datePicker;
-    private ComboBox<String> monthPicker;
 
     @FXML
     private TextField monthlyFacilityProd;
 
-    public solarAppController() throws FileNotFoundException {
-    }
+    @FXML
+    private TextField dailyFacilityProd;
 
     @FXML
-    protected void onFacilitySelected() throws FileNotFoundException {
+    protected void onFacilitySelected() {
 
-        ArrayList<SolarData> selectedFacilityData = new ArrayList<>();
-
-        int selectedID = facilityPicker.getValue();
-        String selectedMonth = monthPicker.getValue();
-        for (SolarData solarData: solarDataList)
-        {
-            int id = solarData.getSiteID();
-
-            if(solarData.getSiteID() == selectedID)
-            {
-                selectedFacilityData.add(solarData);
-            }
-
-            MonthlyEnergyTotal result =
-                    Calculations.calculateMonthlyEnergyTotal(
-                            solarDataList,
-                            selectedID,
-                            selectedMonth
-
-                    );
-
-            System.out.println("Site: " + result.getSiteId());
-            System.out.println("Month: " + result.getMonth());
-            System.out.println("Total Production: " + result.getTotalKwh());
-
-            String totalKwh = result.toString();
-
-            monthlyFacilityProd.setText(totalKwh);
-
-//            if(!facilityPicker.getItems().contains(id))
-//            {
-//                facilityPicker.getItems().add(id);
-//            }
+        // Tjek at begge ComboBoxes har en værdi
+        if (facilityPicker.getValue() == null || datePicker.getValue() == null) {
+            return;
         }
 
+        int selectedID = facilityPicker.getValue();
+        String selectedDay = datePicker.getValue();
+
+        // Udleder måneden fra datoen, f.eks. 2016-08-15 -> 2016-08
+        String selectedMonth = selectedDay.substring(0, 7);
+
+        System.out.println("Selected Site: " + selectedID);
+        System.out.println("Selected Day: " + selectedDay);
+        System.out.println("Selected Month: " + selectedMonth);
+
+        // Beregn dagens produktion
+        double dailyTotal = Calculations.calculateDailyTotal(
+                solarDataList,
+                selectedID,
+                selectedDay
+        );
+
+        // Beregn månedens produktion
+        double monthlyTotal = Calculations.calculateMonthlyEnergyTotal(
+                solarDataList,
+                selectedID,
+                selectedMonth
+        );
+
+        // Vis resultaterne i TextFields
+        dailyFacilityProd.setText(String.valueOf(dailyTotal));
+        monthlyFacilityProd.setText(String.valueOf(monthlyTotal));
     }
 
     @FXML
-    protected void onDateSelected() throws FileNotFoundException {
+    protected void onDateSelected(){
         onFacilitySelected();
 
     }
@@ -113,6 +109,18 @@ public class solarAppController implements Initializable {
                 }
             }
 
+            ArrayList<String> facilityMonths = new ArrayList<>();
+
+            for (SolarData row : facilityData)
+            {
+                String month = row.getDate().substring(0,7);
+
+                if(!facilityMonths.contains(month))
+                {
+                    facilityMonths.add(month);
+                }
+            }
+
             datePicker.getItems().addAll(facilityDate);
 
         } catch (FileNotFoundException e) {
@@ -133,11 +141,11 @@ public class solarAppController implements Initializable {
         }
 
         // make an enhanced for loop that checks the array list of sid and adds them to items
-        facilityPicker.getItems().addAll(298, 2506, 15523, 16008, 16009, 16010, 16011, 16012, 16013, 16014, 16015, 16016, 16017, 16018, 16019, 16020, 16021, 16022, 16023, 16024, 16025, 22224, 22229, 41460, 54280, 54282, 54284, 54286, 54288, 54290, 54292, 54374, 54376, 54378, 54384, 54386, 54388, 54390, 54392, 54394, 54396, 54399, 54401, 54403, 54405, 54407, 54409, 54411, 54416, 54449, 57115, 57116, 57117, 57118, 57119, 57120, 57122, 57123, 57124, 57126, 60127, 60129, 60131, 82445, 84671, 84673, 87887, 87891, 88062);
-        System.out.println("items: " + facilityPicker.getItems().size());
-        facilityPicker.setVisibleRowCount(8);
-        facilityPicker.getStylesheets().add(getClass().getResource("/usablesProperties.css").toExternalForm());
-        facilityPicker.getSelectionModel();
+//        facilityPicker.getItems().addAll(298, 2506, 15523, 16008, 16009, 16010, 16011, 16012, 16013, 16014, 16015, 16016, 16017, 16018, 16019, 16020, 16021, 16022, 16023, 16024, 16025, 22224, 22229, 41460, 54280, 54282, 54284, 54286, 54288, 54290, 54292, 54374, 54376, 54378, 54384, 54386, 54388, 54390, 54392, 54394, 54396, 54399, 54401, 54403, 54405, 54407, 54409, 54411, 54416, 54449, 57115, 57116, 57117, 57118, 57119, 57120, 57122, 57123, 57124, 57126, 60127, 60129, 60131, 82445, 84671, 84673, 87887, 87891, 88062);
+//        System.out.println("items: " + facilityPicker.getItems().size());
+//        facilityPicker.setVisibleRowCount(8);
+//        facilityPicker.getStylesheets().add(getClass().getResource("/usablesProperties.css").toExternalForm());
+//        facilityPicker.getSelectionModel();
     }
 
 

@@ -17,7 +17,26 @@ public class Calculations {
         return 0;
     }
 
-    public static MonthlyEnergyTotal calculateMonthlyEnergyTotal(
+    public static double calculateDailyTotal(
+            ArrayList<SolarData> solarDataList,
+            int selectedSiteID,
+            String selectedDate) {
+
+        double total = 0;
+
+        for (SolarData solarData : solarDataList) {
+
+            if (solarData.getSiteID() == selectedSiteID
+                    && solarData.getDate().equals(selectedDate)) {
+
+                total += solarData.getSiteProduction();
+            }
+        }
+
+        return total/1000;
+    }
+
+    public static double calculateMonthlyEnergyTotal(
             ArrayList<SolarData> solarDataList,
             int selectedSiteID,
             String selectedMonth) {
@@ -34,9 +53,8 @@ public class Calculations {
                 totalProduction += solarData.getSiteProduction();
             }
         }
+        return totalProduction/1000;
 
-        return new MonthlyEnergyTotal(
-                selectedMonth, selectedSiteID, totalProduction);
     }
 
 
