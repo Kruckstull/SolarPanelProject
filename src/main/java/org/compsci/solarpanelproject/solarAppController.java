@@ -39,7 +39,7 @@ public class solarAppController implements Initializable {
     private BarChart<String, Number> totalFacilityProd;
 
 
-    // called when a facility is selected
+    // called when facility is selected
     @FXML
     protected void onFacilitySelected() {
         updateTextFields();
@@ -154,9 +154,10 @@ public class solarAppController implements Initializable {
     }
 
 
-    // Updates the hourly production BarChart
+    // updates the hourly production BarChart
     private void updateHourlyChart() {
 
+        // gives currentfacility and -date selected values from the facility- and datepickers
         Integer currentFacility = facilityPicker.getValue();
         String currentDate = datePicker.getValue();
 
@@ -167,15 +168,16 @@ public class solarAppController implements Initializable {
 
         int facilityID = currentFacility;
 
+        // creates new chart based on current facility selected
         XYChart.Series<String, Number> series = new XYChart.Series<>();
         series.setName("Site " + facilityID);
 
         // find production for selected facility and date
         for (SolarData row : solarDataList) {
 
-            if (row.getSiteID() == facilityID &&
-                    row.getDate().equals(currentDate)) {
+            if (row.getSiteID() == facilityID && row.getDate().equals(currentDate)) {
 
+                // only calls the hour minutes and seconds from the getTime class
                 String hour = row.getTime().substring(0, 5);
 
                 // Wh to kWh
@@ -188,7 +190,7 @@ public class solarAppController implements Initializable {
             }
         }
 
-        // remove previous bars if any if passed currentfacility and currentdate check
+        // remove previous bars if any if passed current facility and current date check
         hourlyBarChart.getData().clear();
 
         // display new bars
