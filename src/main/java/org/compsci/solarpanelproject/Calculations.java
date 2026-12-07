@@ -6,16 +6,14 @@ import java.util.Comparator;
 
 public class Calculations {
 
-    public double calculateAverageForSiteOnDay()
-    {
-        return 0;
-    }
 
-    public double calculateAverageForEachSiteInYear()
-    {
-        return 0;
-    }
-
+    /**
+     * Method that calculates Average Hourly Energi Production on a selected site
+     * @param solarDataList: List containing all Solar data from all sites
+     * @param selectedSiteID: ID for a given Site
+     * @param selectedDate: Date, in string format
+     * @return: The average hourly production
+     */
     public static double calculateAverageHourlyProduction(
             ArrayList<SolarData> solarDataList,
             int selectedSiteID,
@@ -40,6 +38,14 @@ public class Calculations {
         return (total/numberOfHours)/1000;
     }
 
+
+    /**
+     * Method that calculates daily total production
+     * @param solarDataList: List containing all Solar data from all sites
+     * @param selectedSiteID: ID for a given Site
+     * @param selectedDate: Date, in string format
+     * @return: The daily Total Production
+     */
     public static double calculateDailyTotal(
             ArrayList<SolarData> solarDataList,
             int selectedSiteID,
@@ -59,6 +65,13 @@ public class Calculations {
         return total/1000;
     }
 
+    /**
+     * Method that calculates Monthly total production
+     * @param solarDataList: List containing all Solar data from all sites
+     * @param selectedSiteID: ID for a given Site
+     * @param selectedMonth: Date, in string format
+     * @return: The daily Total Production
+     */
     public static double calculateMonthlyEnergyTotal(
             ArrayList<SolarData> solarDataList,
             int selectedSiteID,
