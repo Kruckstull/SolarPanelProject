@@ -35,7 +35,7 @@ public class Calculations {
         if(numberOfHours == 0)
             return 0;
 
-        return (total/numberOfHours)/1000;
+        return Math.round(((total / numberOfHours) / 1000) * 100.0) / 100.0;
     }
 
 
