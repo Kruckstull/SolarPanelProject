@@ -12,7 +12,7 @@ public class Calculations {
      * @param solarDataList: List containing all Solar data from all sites
      * @param selectedSiteID: ID for a given Site
      * @param selectedDate: Date, in string format
-     * @return: The average hourly production
+     * @return: The average hourly Energy production, in kWh
      */
     public static double calculateAverageHourlyProduction(
             ArrayList<SolarData> solarDataList,
@@ -46,7 +46,7 @@ public class Calculations {
      * @param solarDataList: List containing all Solar data from all sites
      * @param selectedSiteID: ID for a given Site
      * @param selectedDate: Date, in string format
-     * @return: The daily Total Production
+     * @return: The daily Total Energy Production, in kWh
      */
     public static double calculateDailyTotal(
             ArrayList<SolarData> solarDataList,
@@ -72,7 +72,7 @@ public class Calculations {
      * @param solarDataList: List containing all Solar data from all sites
      * @param selectedSiteID: ID for a given Site
      * @param selectedMonth: Date, in string format
-     * @return: The daily Total Production
+     * @return: The daily Total Energy Production, in kWh
      */
     public static double calculateMonthlyEnergyTotal(
             ArrayList<SolarData> solarDataList,
