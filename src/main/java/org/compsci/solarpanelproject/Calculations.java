@@ -35,6 +35,8 @@ public class Calculations {
         if(numberOfHours == 0)
             return 0;
 
+
+        // rounds the total result into a 2 decimal double so it dosent spout a series of the same character infinitely
         return Math.round(((total / numberOfHours) / 1000) * 100.0) / 100.0;
     }
 
