@@ -42,36 +42,6 @@
     -fx-background-color: #3a414a;
 }
 
-.date-picker {
-    -fx-background-color: #1d2125;
-    -fx-background-radius: 6;
-    -fx-border-color: #3a414a;
-    -fx-border-radius: 6;
-}
-
-.date-picker > .text-field {
-    -fx-background-color: transparent;
-    -fx-border-color: transparent;
-    -fx-text-fill: #f3f4f6;
-    -fx-prompt-text-fill: #9aa3ad;
-}
-
-.date-picker > .arrow-button {
-    -fx-background-color: transparent;
-    -fx-padding: 0 8 0 8;
-}
-
-.date-picker > .arrow-button > .arrow {
-    -fx-background-color: #3a414a;
-    -fx-background-insets: 0 0 -1 0, 0;
-    -fx-padding: 0.166667em 0.333333em 0.166667em 0.333333em;
-    -fx-shape: "M 0 0 h 7 l -3.5 4 z";
-}
-
-.date-picker:focused {
-    -fx-border-color: #1E90FF;
-}
-
 .titled-pane > .title {
     -fx-background-color: #323840, #252a30;
     -fx-background-insets: 0, 1;

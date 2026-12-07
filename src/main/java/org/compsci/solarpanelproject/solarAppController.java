@@ -160,7 +160,7 @@ public class solarAppController implements Initializable {
         Integer currentFacility = facilityPicker.getValue();
         String currentDate = datePicker.getValue();
 
-        // Check that both selections have values
+        // check that both selections have values, if not dont do anything
         if (currentFacility == null || currentDate == null) {
             return;
         }
@@ -170,7 +170,7 @@ public class solarAppController implements Initializable {
         XYChart.Series<String, Number> series = new XYChart.Series<>();
         series.setName("Site " + facilityID);
 
-        // Find production for selected facility and date
+        // find production for selected facility and date
         for (SolarData row : solarDataList) {
 
             if (row.getSiteID() == facilityID &&
@@ -181,13 +181,14 @@ public class solarAppController implements Initializable {
                 // Wh to kWh
                 double kWh = row.getSiteProduction() / 1000;
 
+                // new chart with hourly kwh production
                 series.getData().add(
                         new XYChart.Data<>(hour, kWh)
                 );
             }
         }
 
-        // remove previous bars
+        // remove previous bars if any if passed currentfacility and currentdate check
         hourlyBarChart.getData().clear();
 
         // display new bars
